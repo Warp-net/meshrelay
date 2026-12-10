@@ -144,6 +144,12 @@ func TestDeviceHandshake(t *testing.T) {
 	if d.defaultHops() != 5 {
 		t.Errorf("hop limit %d", d.defaultHops())
 	}
+	if name, ok := d.ChannelName(1); !ok || name != "warpnet" {
+		t.Errorf("channel 1 = %q, %t", name, ok)
+	}
+	if _, ok := d.ChannelName(3); ok {
+		t.Error("channel 3 is not on the board")
+	}
 }
 
 func TestDeviceSend(t *testing.T) {
